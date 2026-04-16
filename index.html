@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Context & Perspective</title>
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#C5A47E" />
+    <link rel="icon" type="image/png" href="https://picsum.photos/seed/perspective/32/32" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(err => {
+            console.log('Service worker registration failed: ', err);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
+
